@@ -1,0 +1,43 @@
+# Alibaba 2020 볼륨 132·228 (MQSim 형식)
+
+[Alibaba Block Traces 2020](https://github.com/alibaba/block-traces)의 볼륨 1,000개 중 SWANS 실험에 사용한 **2개 볼륨만** MQSim 입력 형식으로 변환한 트레이스입니다.
+
+## 다운로드
+
+| 볼륨 | 파일 | 압축 크기 | 압축 해제 후 | 요청 수 | 총 쓰기량 |
+|---|---|---:|---:|---:|---:|
+| 132 | [alibaba2020_132.zip](https://github.com/liamparkzz/alibaba2020-mqsim-traces/releases/download/v1.0/alibaba2020_132.zip) | 113 MB | 433 MB | 13,199,244 | 1,911.7 GiB |
+| 228 | [alibaba2020_228.zip](https://github.com/liamparkzz/alibaba2020-mqsim-traces/releases/download/v1.0/alibaba2020_228.zip) | 691 MB | 3.31 GB | 104,498,731 | 842.2 GiB |
+
+파일 무결성은 [SHA256SUMS.txt](SHA256SUMS.txt)로 확인할 수 있습니다.
+
+## 형식
+
+한 줄이 요청 하나이며, 공백으로 구분한 5개 열입니다.
+
+```text
+time_ns device start_LBA sectors type
+```
+
+| 열 | 설명 |
+|---|---|
+| `time_ns` | 볼륨의 첫 요청을 0으로 한 시각 (ns) |
+| `device` | 항상 0 |
+| `start_LBA` | 시작 주소 (512 B 섹터) |
+| `sectors` | 요청 크기 (512 B 섹터) |
+| `type` | 0 = 쓰기, 1 = 읽기 |
+
+MQSim 워크로드 XML의 `File_Path`에 압축을 푼 `.trace` 파일을 지정하고, `Time_Unit`은 `NANOSECOND`로 설정하세요.
+
+## 원본에서 바꾼 점
+
+- 전체 CSV에서 볼륨 132와 228의 요청만 추출했습니다. 두 볼륨의 요청은 빠짐없이 들어 있습니다.
+- 시각을 µs에서 ns로 바꾸고, 볼륨별 첫 요청이 0이 되도록 옮겼습니다.
+- 주소와 크기를 바이트에서 512 B 섹터 단위로 바꿨습니다.
+- 볼륨 번호 열은 `0`으로, `W`/`R`은 `0`/`1`로 바꿨습니다.
+
+원본 CSV는 [cache-datasets 미러](https://s3.amazonaws.com/cache-datasets/cache_dataset_txt/2020_alibabaBlock/alibabaBlock2020.csv.zst)에서 받았습니다.
+
+## 출처와 라이선스
+
+원본 데이터는 Alibaba Group이 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)으로 공개했으며, 이 저장소의 변환본도 같은 조건으로 배포합니다. 사용할 때 원본 출처를 표시해 주세요. 이 저장소는 Alibaba Group과 관련이 없습니다.
