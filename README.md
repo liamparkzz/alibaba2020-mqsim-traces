@@ -1,4 +1,4 @@
-# Alibaba 2020 볼륨 38·132·228·277 (MQSim 형식)
+# Alibaba 2020(MQSim 형식)
 
 [Alibaba Block Traces 2020](https://github.com/alibaba/block-traces)의 볼륨 1,000개 중 SWANS 실험에 사용한 **4개 볼륨만** MQSim 입력 형식으로 변환한 트레이스입니다.
 
